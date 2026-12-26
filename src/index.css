@@ -1,0 +1,109 @@
+@import 'tailwindcss';
+
+/* 가로로 넓은 화면: 장면과 패널을 좌우로 배치 */
+@custom-variant wide {
+  @media ((min-width: 900px) or ((orientation: landscape) and (min-width: 640px))) {
+    @slot;
+  }
+}
+/* 세로가 낮은 노트북 창 */
+@custom-variant low (@media (max-height: 700px));
+/* 가로로 눕힌 휴대폰처럼 세로가 아주 짧은 화면. wide보다 뒤에 두어야 우선 적용됩니다. */
+@custom-variant short (@media (max-height: 520px));
+
+@theme {
+  --color-ivory-50: #fffdf8;
+  --color-ivory-100: #faf5e9;
+  --color-ivory-200: #f1e8d2;
+  --color-ivory-300: #e0d3b4;
+  --color-bamboo-50: #f0f6ea;
+  --color-bamboo-100: #dfecd4;
+  --color-bamboo-300: #a6c98d;
+  --color-bamboo-500: #6a9650;
+  --color-bamboo-700: #3f6329;
+  --color-bamboo-900: #24391a;
+  --color-canola: #e9b93a;
+  --color-berry: #a83f35;
+  --color-ink: #35332c;
+  --color-ink-soft: #6b665a;
+  --font-sans: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --font-diary: 'Gowun Batang', 'Nanum Myeongjo', 'Batang', serif;
+
+  --animate-float-up: float-up 1.8s ease-out both;
+  --animate-bubble: bubble 0.28s ease-out both;
+  --animate-appear: appear 0.35s ease-out both;
+  --animate-breathe: breathe 4s ease-in-out infinite;
+
+  @keyframes float-up {
+    0% {
+      opacity: 0;
+      transform: translateY(12px) scale(0.9);
+    }
+    15%,
+    65% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-36px) scale(1);
+    }
+  }
+  @keyframes bubble {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.94);
+    }
+  }
+  /* 아래로 밀었다 올리면 그동안 스크롤 막대가 생겼다 사라지므로 투명도만 바꿉니다. */
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes breathe {
+    50% {
+      transform: scaleY(1.018);
+    }
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-ivory-100);
+    color: var(--color-ink);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-bamboo-500);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
